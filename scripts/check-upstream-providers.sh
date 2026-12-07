@@ -61,9 +61,22 @@ if [[ "${DRY_RUN:-}" == 1 ]]; then
     exit 0
 fi
 
+has_issues="$(gh api "repos/${GITHUB_REPOSITORY:-{owner}/{repo}}" --jq '.has_issues // false' 2>/dev/null || echo unknown)"
+if [[ "$has_issues" == "false" ]]; then
+    echo "Issues are disabled on this repository; skipping upstream provider sync issue."
+    exit 0
+fi
+
 gh label create "$label" --color 1d99f3 \
     --description "Provider list differs from the latest CodexBar CLI" 2>/dev/null || true
-existing="$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')"
+if ! issue_err="$( { existing="$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')"; } 2>&1 )"; then
+    if [[ "$issue_err" == *"disabled issues"* || "$issue_err" == *"HTTP 410"* ]]; then
+        echo "Issues are disabled on this repository; skipping upstream provider sync issue."
+        exit 0
+    fi
+    echo "$issue_err" >&2
+    exit 1
+fi
 if [[ -n "$existing" ]]; then
     gh issue edit "$existing" --title "$title" --body "$body"
 else
