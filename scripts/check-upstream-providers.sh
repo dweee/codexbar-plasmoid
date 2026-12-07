@@ -69,7 +69,8 @@ fi
 
 gh label create "$label" --color 1d99f3 \
     --description "Provider list differs from the latest CodexBar CLI" 2>/dev/null || true
-if ! issue_err="$( { existing="$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')"; } 2>&1 )"; then
+if ! existing="$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty' 2>"$work/issue_err")"; then
+    issue_err="$(<"$work/issue_err")"
     if [[ "$issue_err" == *"disabled issues"* || "$issue_err" == *"HTTP 410"* ]]; then
         echo "Issues are disabled on this repository; skipping upstream provider sync issue."
         exit 0
