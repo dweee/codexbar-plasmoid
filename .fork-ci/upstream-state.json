@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "upstream": "psimaker/codexbar-plasmoid",
+  "branch": "6d43abfdd918ed5e935bfe8e899abb0d4acd5140",
   "track": "branch",
-  "branch": "cc598c38a33d9bb2ef587e92258c31ca998fdf96"
+  "upstream": "psimaker/codexbar-plasmoid",
+  "version": 1
 }
