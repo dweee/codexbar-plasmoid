@@ -18,6 +18,7 @@ KCM.SimpleKCM {
     property alias cfg_quotaWarningSoundEnabled: quotaWarningSoundEnabled.checked
     property alias cfg_quotaWarningOnScreenAlertEnabled: quotaWarningOnScreenAlertEnabled.checked
     property alias cfg_notifyStatus: notifyStatus.checked
+    property alias cfg_notifyFailures: notifyFailures.checked
     property alias cfg_respectReducedMotion: respectReducedMotion.checked
     property alias cfg_quotaWarningSessionThresholds: thresholdsSession.text
     property alias cfg_quotaWarningWeeklyThresholds: thresholdsWeekly.text
@@ -51,6 +52,7 @@ KCM.SimpleKCM {
         QQC2.CheckBox { id: quotaWarningSoundEnabled; text: i18n("Play sound") }
         QQC2.CheckBox { id: quotaWarningOnScreenAlertEnabled; text: i18n("Show on-screen alert") }
         QQC2.CheckBox { id: notifyStatus; text: i18n("When the provider service status changes") }
+        QQC2.CheckBox { id: notifyFailures; text: i18n("When a provider fails two refreshes in a row") }
         QQC2.CheckBox { id: respectReducedMotion; text: i18n("Respect reduced motion") }
         QQC2.ComboBox {
             Kirigami.FormData.label: i18n("Confetti on reset:")

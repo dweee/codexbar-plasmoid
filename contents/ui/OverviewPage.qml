@@ -37,8 +37,11 @@ ColumnLayout {
                 return x ? Object.assign({}, x) : null
             }
             readonly property var usage: d && d.entry && d.entry.usage ? d.entry.usage : null
-            readonly property var windows: Catalog.overviewWindows(usage, providerId)
+            readonly property var windows: Catalog.overviewWindows(usage, providerId, d && d.entry ? d.entry.rateWindowLabels : null)
             readonly property var monthlyBlocker: Catalog.monthlyBlocker(usage, providerId, overview.plasmoidRoot.nowMs)
+            readonly property color barColor: Catalog.barColor(
+                providerId, Kirigami.Theme.textColor,
+                !!(usage && d.error && d.error.length > 0), Kirigami.Theme.disabledTextColor)
 
             readonly property int verticalInset: Math.ceil(Kirigami.Units.smallSpacing / 2)
 
@@ -132,7 +135,7 @@ ColumnLayout {
                                 expectedPercent: SummaryPace.expectedPercent(quotaRow.pace, Plasmoid.configuration.usageBarsShowUsed)
                                 paceStage: quotaRow.pace ? quotaRow.pace.stage : "onTrack"
                                 fillColor: quotaRow.blocked || quotaRow.win === overviewRow.monthlyBlocker
-                                    ? Kirigami.Theme.negativeTextColor : overviewRow.meta.color
+                                    ? Kirigami.Theme.negativeTextColor : overviewRow.barColor
                                 opacity: quotaRow.blocked || !quotaRow.win ? 0.35 : 1
                             }
 
