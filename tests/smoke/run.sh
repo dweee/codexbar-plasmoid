@@ -116,6 +116,27 @@ expect_extent panel-countdown height 16 40 640x88+0+0
 render panel-vertical "$(package vertical "$three" showPercentInPanel=true showResetCountdown=true \
     separateIcons=true)" 160x520 -c org.kde.panel -f vertical -l leftedge
 expect_extent panel-vertical width 40 120 160x460+0+0
+# Balances in the panel label (#73): Replicate reports no quota window, so it
+# shows its balance instead of "–", and Claude's override asks for its extra
+# usage balance instead of the percentage. Codex keeps its percentage.
+balances=(enabledProviders=codex,claude,replicate showPercentInPanel=true
+    'providerOverrides={"claude":{"panelValue":"balance"}}')
+config_state="codex claude replicate" render panel-balance "$(package balance-panel "${balances[@]}" \
+    panelDisplayMode=logos)" 640x140 "${panel[@]}"
+expect_extent panel-balance height 16 40 640x88+0+0
+config_state="codex claude replicate" render panel-balance-vertical "$(package balance-vertical \
+    "${balances[@]}" separateIcons=true)" 160x520 -c org.kde.panel -f vertical -l leftedge
+expect_extent panel-balance-vertical width 40 160 160x460+0+0
+# A provider whose refresh fails gets a warning emblem on its panel icon
+# (#74). Antigravity's CLI process crashes here, so its logo warns.
+CODEXBAR_MOCK_CRASH=antigravity render panel-stale "$(package stale "$three" panelDisplayMode=logos \
+    showPercentInPanel=true)" 640x140 "${panel[@]}"
+expect_extent panel-stale height 16 40 640x88+0+0
+# The merged meter warns too, as Antigravity could be lower than the value
+# it shows.
+CODEXBAR_MOCK_CRASH=antigravity render panel-stale-merged "$(package stale-merged "$three" \
+    showPercentInPanel=true)" 640x140 "${panel[@]}"
+expect_extent panel-stale-merged height 16 40 640x88+0+0
 render popup "$(package popup "$three")" 560x860 -f planar
 # A weekly-only Codex plan shares Overview with Claude’s scoped quota.
 CODEXBAR_MOCK_CODEX_WEEKLY_ONLY=1 render popup-weekly-only \
@@ -135,6 +156,15 @@ config_state="antigravity" CODEXBAR_MOCK_CRASH=antigravity render popup-crash \
 expect_config antigravity
 # A prepaid balance in usage.providerCost shows on the provider's card (#58).
 config_state="claude" render popup-balance "$(package balance enabledProviders=claude)" 560x860 -f planar
+# A detail-backed window takes the CLI's name for it (TrustedRouter's "Limit")
+# and shows its detail ("$1.80 / $10.00") instead of "Resets …".
+config_state="trustedrouter" render popup-detail "$(package detail enabledProviders=trustedrouter)" \
+    560x860 -f planar
+# The Claude account view against a read-only adapter: aliases label the two
+# accounts of one email, the rate-limited one shows its last-known usage, a
+# long organization name elides beside its email, and no card offers a switch.
+config_state="claude" render popup-claude-accounts "$(package claude-accounts enabledProviders=claude \
+    enableClaudeAccounts=true "claudeAdapterPath=$repo/tests/smoke/claude-adapter")" 560x860 -f planar
 # A config.json the CLI cannot write: the migration fails, the widget keeps
 # its own list, and the popup shows the CLI's error.
 CODEXBAR_MOCK_READONLY=1 render popup-readonly "$(package readonly "$three")" 560x860 -f planar

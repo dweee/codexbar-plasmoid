@@ -10,7 +10,7 @@ import zipfile
 
 REPOSITORY = pathlib.Path(__file__).resolve().parents[1]
 PLUGIN_ID = "com.github.psimaker.codexbar"
-VERSION = "0.7.1-dave.1"
+VERSION = "0.8.0-dave.1"
 ARTIFACT_NAME = f"{PLUGIN_ID}-{VERSION}.plasmoid"
 
 
@@ -129,7 +129,7 @@ class PackagingTests(unittest.TestCase):
         mismatch = self.run_command(
             "python3",
             "scripts/validate-release-version.py",
-            "v0.7.1",
+            "v0.8.1",
             check=False,
         )
         self.assertNotEqual(mismatch.returncode, 0)

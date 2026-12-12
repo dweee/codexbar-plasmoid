@@ -24,14 +24,17 @@ ColumnLayout {
     }
     readonly property var entry: d && d.entry ? d.entry : null
     readonly property var usage: entry && entry.usage ? entry.usage : null
-    readonly property color brandColor: meta.color
     readonly property var monthlyBlocker: Catalog.monthlyBlocker(usage, providerId, plasmoidRoot.nowMs)
+    // The bars still show data from before a failed refresh.
+    readonly property bool retained: !!(usage && d.error && d.error.length > 0)
+    readonly property color barColor: Catalog.barColor(providerId, Kirigami.Theme.textColor,
+                                                       retained, Kirigami.Theme.disabledTextColor)
 
     spacing: Kirigami.Units.smallSpacing
 
     function sections() {
         plasmoidRoot.rev
-        return Catalog.cardWindows(usage, providerId).map(function (row) {
+        return Catalog.cardWindows(usage, providerId, entry ? entry.rateWindowLabels : null).map(function (row) {
             return {
                 title: row.title,
                 win: row.window,
@@ -225,7 +228,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 percent: Catalog.windowBarFill(section.modelData.win, Plasmoid.configuration.usageBarsShowUsed)
                 fillColor: section.blocked || section.modelData.win === card.monthlyBlocker
-                    ? Kirigami.Theme.negativeTextColor : card.brandColor
+                    ? Kirigami.Theme.negativeTextColor : card.barColor
                 opacity: section.blocked ? 0.35 : 1
                 expectedPercent: !section.blocked && Plasmoid.configuration.showPace && section.modelData.pace
                     ? (Plasmoid.configuration.usageBarsShowUsed ? section.modelData.pace.expectedUsedPercent : 100 - section.modelData.pace.expectedUsedPercent) : -1
@@ -247,10 +250,21 @@ ColumnLayout {
                 Item { Layout.fillWidth: true }
 
                 PlasmaComponents3.Label {
-                    text: Catalog.resetText(section.modelData.win, plasmoidRoot.nowMs)
+                    text: Catalog.resetText(section.modelData.win, plasmoidRoot.nowMs,
+                                            Catalog.isDetailBacked(card.providerId))
                     opacity: 0.6
                     font: Kirigami.Theme.smallFont
                 }
+            }
+
+            // what a detail-backed window reports instead of a reset time
+            TruncatedLabel {
+                visible: text !== ""
+                text: Catalog.windowDetail(section.modelData.win, card.providerId)
+                opacity: 0.6
+                font: Kirigami.Theme.smallFont
+                Layout.fillWidth: true
+                elide: Text.ElideRight
             }
 
             TruncatedLabel {
@@ -362,7 +376,7 @@ ColumnLayout {
                         visible: detailRow.modelData.percent >= 0
                         Layout.fillWidth: true
                         percent: Math.max(0, detailRow.modelData.percent)
-                        fillColor: card.brandColor
+                        fillColor: card.barColor
                     }
                 }
             }

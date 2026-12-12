@@ -280,7 +280,7 @@ Item {
                                         percent: tab.remaining < 0 ? 0
                                                  : Plasmoid.configuration.usageBarsShowUsed
                                                    ? 100 - tab.remaining : tab.remaining
-                                        fillColor: tab.meta.color
+                                        fillColor: Catalog.barColor(tab.tabId, Kirigami.Theme.textColor)
                                         expectedPercent: SummaryPace.expectedPercent(tab.pace, Plasmoid.configuration.usageBarsShowUsed)
                                         paceStage: tab.pace ? tab.pace.stage : "onTrack"
                                     }
