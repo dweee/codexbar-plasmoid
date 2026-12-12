@@ -27,9 +27,10 @@ gh release download "$latest_tag" --repo "$upstream" \
     --pattern "$asset" --pattern "$asset.sha256" --dir "$work"
 (cd "$work" && sha256sum --check --quiet "$asset.sha256" && tar -xzf "$asset")
 
-# An isolated HOME keeps the CLI away from any real configuration.
+# An isolated HOME keeps the CLI away from any real configuration, and unset
+# GitHub tokens keep the unverified release binary from reading them.
 mkdir -p "$work/home"
-HOME="$work/home" XDG_CONFIG_HOME="$work/home/.config" "$work/CodexBarCLI" usage --help 2>&1 \
+HOME="$work/home" XDG_CONFIG_HOME="$work/home/.config" env -u GH_TOKEN -u GITHUB_TOKEN "$work/CodexBarCLI" usage --help 2>&1 \
     | grep -o -- '--provider [^]]*' | head -n 1 | sed 's/^--provider //' | tr '|' '\n' \
     | grep -v -x -e both -e all >"$work/latest.txt"
 grep -v '^#' "$pinned_file" | sed '/^$/d' >"$work/pinned.txt"
@@ -61,7 +62,15 @@ if [[ "${DRY_RUN:-}" == 1 ]]; then
     exit 0
 fi
 
-has_issues="$(gh api "repos/${GITHUB_REPOSITORY:-{owner}/{repo}}" --jq '.has_issues // false' 2>/dev/null || echo unknown)"
+repo_slug="${GITHUB_REPOSITORY:-}"
+if [[ -z "$repo_slug" ]]; then
+    repo_slug="$(gh repo view --json nameWithOwner --jq .nameWithOwner 2>/dev/null || true)"
+fi
+if [[ -n "$repo_slug" ]]; then
+    has_issues="$(gh api "repos/$repo_slug" --jq '.has_issues // false' 2>/dev/null || echo unknown)"
+else
+    has_issues="unknown"
+fi
 if [[ "$has_issues" == "false" ]]; then
     echo "Issues are disabled on this repository; skipping upstream provider sync issue."
     exit 0
