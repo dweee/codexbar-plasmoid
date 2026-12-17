@@ -176,10 +176,22 @@ wait_state() {
 }
 
 click() {
-    local x y
+    local x y dx=0 dy=0
     read -r x y < <("${capture[@]}" click "$state" "$1")
     import -window "$window" "$work/before.png"
-    xdo mousemove --window "$window" "$x" "$y" click 1
+    # xorg-server-xvfb 26.1.0 clamps synthetic pointer motion to its default
+    # 1280x1024 bounds even on a larger -screen 0. Shift the unmanaged window
+    # so the target lies inside 1280x1024, click it, then restore the window.
+    if (( x >= 1000 )); then dx=$((x - 640)); fi
+    if (( y >= 900 )); then dy=$((y - 512)); fi
+    if (( dx != 0 || dy != 0 )); then
+        xdo windowmove --sync -- "$window" "$((-dx))" "$((-dy))"
+        sleep 0.1
+        xdo mousemove --sync "$((x - dx))" "$((y - dy))" click 1
+        xdo windowmove --sync -- "$window" 0 0
+    else
+        xdo mousemove --window "$window" "$x" "$y" click 1
+    fi
     xdo mousemove 3199 3199
 }
 
