@@ -39,6 +39,8 @@ catalog.registerName("myplugin", "My Plugin")
 catalog.registerName("codex", "Not Codex")
 assert.equal(catalog.meta("myplugin").name, "My Plugin")
 assert.equal(catalog.meta("codex").name, "Codex")
+// CodexBar 0.87 renamed Cursor to Grok Build; its --provider name stays cursor
+assert.equal(catalog.meta("cursor").name, "Grok Build")
 // entries without a provider field (older CLI output) are kept; junk is not
 assert.equal(catalog.entriesForProvider([{ usage: {} }], "codex").length, 1)
 assert.equal(catalog.entriesForProvider([null, 3, "x"], "codex").length, 0)
@@ -228,6 +230,7 @@ assert.equal(catalog.slotTitle("codex", "secondary", 10080, ""), "Weekly")
 assert.equal(catalog.barColor("codex", "#232629", false, "#a0a0a0"), "#49A3B0")
 assert.equal(catalog.barColor("vercel", "#232629", false, "#a0a0a0"), "#232629")
 assert.equal(catalog.barColor("trustedrouter", "#fcfcfc"), "#fcfcfc")
+assert.equal(catalog.barColor("morse", "#232629"), "#232629")
 assert.equal(catalog.barColor("codex", "#232629", true, "#a0a0a0"), "#a0a0a0")
 assert.equal(catalog.barColor("myplugin", "#232629"), "#888888")
 for (const id of catalog.LABEL_COLORED_BARS)
@@ -245,6 +248,11 @@ assert.equal(catalog.windowDetail(keyLimit, "trustedrouter"), "$1.80 / $10.00")
 const credit = { usedPercent: 40, resetDescription: "$6.00 of $10.00 left", resetsAt: "2026-11-27T15:00:00Z" }
 assert.equal(catalog.resetText(credit, resetNow, true), "Resets in 1d 3h")
 assert.equal(catalog.windowDetail(credit, "googledeveloper"), "$6.00 of $10.00 left")
+// Morse's key spend limit: spent / limit as the detail, its own reset date
+const spendLimit = { usedPercent: 18, resetDescription: "$1.80 / $10.00", resetsAt: "2026-11-27T15:00:00Z" }
+assert.equal(catalog.isDetailBacked("morse"), true)
+assert.equal(catalog.resetText(spendLimit, resetNow, true), "Resets in 1d 3h")
+assert.equal(catalog.windowDetail(spendLimit, "morse"), "$1.80 / $10.00")
 // everywhere else the description stays the reset time it is
 const described = { usedPercent: 10, resetDescription: "tomorrow at 9:00" }
 assert.equal(catalog.resetText(described, resetNow), "Resets tomorrow at 9:00")
@@ -436,6 +444,51 @@ assert.equal(catalog.panelBalance("cursor", { providerCost: { used: 12, limit: 1
 assert.equal(catalog.panelBalance("codex", { providerCost: { used: 0, limit: 0, currencyCode: "USD", balance: 5 } }), "")
 assert.equal(catalog.panelBalance("replicate", {}), "")
 assert.equal(catalog.panelBalance("replicate", null), "")
+
+// Balances upstream's menu bar reads from detail rows, in the order of the
+// provider's labels rather than of the rows
+const rows = (...pairs) => ({ details: [{ title: "Credits", rows: pairs.map(([label, value]) => ({ label, value })) }] })
+assert.equal(catalog.panelBalance("morse", rows(["Balance", "$18.40"])), "$18.40")
+assert.equal(catalog.panelBalance("morse", rows(["Remaining", "$8.20"], ["Limit", "$10.00"])), "$8.20")
+assert.equal(catalog.panelBalance("morse", rows(["Remaining", "$8.20"], ["Balance", "$18.40"])), "$18.40")
+assert.equal(catalog.panelBalance("nous", rows(["Top-up credits", "$2.00"], ["Total usable", "$6.76"])), "$6.76")
+assert.equal(catalog.panelBalance("jetbrains", rows(["Remaining", "54.90 credits"])), "54.90 credits")
+assert.equal(catalog.panelBalance("zai", { details: [
+    { title: "Plan", rows: [{ label: "Tier", value: "Pro" }] },
+    { title: "Quota details", rows: [{ label: "Account balance", value: "¥8.66" }] }] }), "¥8.66")
+// providers that report nothing but a balance use "Balance"
+assert.equal(catalog.panelBalance("lithosai", rows(["Balance", "Less than $0.01"])), "Less than $0.01")
+// a provider without balance labels, an empty row or none at all show none
+assert.equal(catalog.panelBalance("claude", rows(["Balance", "$5.00"])), "")
+assert.equal(catalog.panelBalance("morse", rows(["Balance", " "], ["Limit", "$10.00"])), "")
+assert.equal(catalog.panelBalance("morse", { details: [{ title: "Credits" }, null] }), "")
+assert.equal(catalog.panelBalance("morse", {}), "")
+// the cost snapshot's balance comes first
+assert.equal(catalog.panelBalance("siliconflow", Object.assign(rows(["Balance", "¥99.00"]),
+    { providerCost: { used: 0, limit: 0, currencyCode: "CNY", balance: 12.3 } })), "12.30 CNY")
+// Poe and TypeSafe may report it in the login method instead
+assert.equal(catalog.panelBalance("typesafe", { identity: { loginMethod: "Balance: $4.98" } }), "$4.98")
+assert.equal(catalog.panelBalance("poe", { loginMethod: "Balance: 1.2K points" }), "1.2K points")
+assert.equal(catalog.panelBalance("poe", Object.assign(rows(["Balance", "250 points"]),
+    { loginMethod: "Balance: 1.2K points" })), "250 points")
+assert.equal(catalog.panelBalance("zai", { loginMethod: "Balance: ¥8.66" }), "")
+// providers whose balance sits elsewhere, as in upstream's menu bar
+const window = (description) => ({ primary: { usedPercent: 0, resetDescription: description } })
+assert.equal(catalog.panelBalance("deepinfra", window("$95.81 available · $3.94 spent this month")), "$95.81")
+assert.equal(catalog.panelBalance("deepinfra", window("$1.25 owed · $3.00 spent this month")), "-$1.25")
+assert.equal(catalog.panelBalance("deepinfra",
+    window("Suspended: card declined · $1.25 owed · $3.00 spent this month")), "-$1.25")
+assert.equal(catalog.balanceReplacesPercent("deepinfra"), true)
+assert.equal(catalog.panelBalance("moonshot", { identity: { loginMethod: "Balance: $49.58 · $0.42 in deficit" } }),
+    "$49.58")
+assert.equal(catalog.panelBalance("moonshot", { loginMethod: "Prepaid" }), "")
+assert.equal(catalog.panelBalance("mistral", { identity: { loginMethod: "API spend: $3.20 this month" } }), "$3.20")
+assert.equal(catalog.panelBalance("opencodego",
+    { providerCost: { used: -4.25, limit: 0, currencyCode: "USD", period: "Zen balance" } }), "$ -4.25")
+assert.equal(catalog.panelBalance("opencodego",
+    { providerCost: { used: 23.75, limit: 0, currencyCode: "USD", period: "Monthly" } }), "")
+assert.equal(catalog.panelBalance("mimo", rows(["Balance", "¥12.34 (Paid: ¥10.00 / Granted: ¥2.34)"])), "¥12.34")
+assert.equal(catalog.panelBalance("hyper", rows(["Balance", "1,250 HC"])), "1,250 HC")
 
 // Why a provider's numbers may be out of date (#74): the CLI's error, else
 // the age of data fetched more than maxAge ago; nothing before the first

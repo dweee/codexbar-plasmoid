@@ -6,13 +6,13 @@
 .pragma library
 
 var PROVIDERS = {
-    // Order follows `codexbar usage --help` (CodexBar 0.85.0).
+    // Order follows `codexbar usage --help` (CodexBar 0.87.0).
     "codex":        { name: "Codex",              color: "#49A3B0", dashboard: "https://chatgpt.com/settings/usage?tab=overview", status: "https://status.openai.com/", icon: "ProviderIcon-codex.svg", critter: "codex" },
     "openai":       { name: "OpenAI",             color: "#0F826E", dashboard: "https://platform.openai.com/usage", status: "https://status.openai.com", icon: "ProviderIcon-codex.svg" },
     "azure-openai": { name: "Azure OpenAI",       color: "#0078D4", dashboard: "https://ai.azure.com", status: "https://azure.status.microsoft/en-us/status", icon: "ProviderIcon-codex.svg" },
     "claude":       { name: "Claude",             color: "#CC7C5E", dashboard: "https://platform.claude.com/usage", status: "https://status.claude.com/", icon: "ProviderIcon-claude.svg", critter: "claude" },
     "clinepass":    { name: "ClinePass",          color: "#5487C8", dashboard: "https://app.cline.bot/dashboard/subscription?personal=true", status: "", icon: "ProviderIcon-clinepass.svg", minCli: "0.44.0" },
-    "cursor":       { name: "Cursor",             color: "#F54E00", dashboard: "https://cursor.com/dashboard?tab=usage", status: "https://status.cursor.com", icon: "ProviderIcon-cursor.svg" },
+    "cursor":       { name: "Grok Build",         color: "#F54E00", dashboard: "https://cursor.com/dashboard?tab=usage", status: "https://status.cursor.com", icon: "ProviderIcon-cursor.svg" },
     "opencode":     { name: "OpenCode",           color: "#3B82F6", dashboard: "https://opencode.ai/auth", status: "", icon: "ProviderIcon-opencode.svg" },
     "opencodego":   { name: "OpenCode Go",        color: "#3B82F6", dashboard: "https://opencode.ai/auth", status: "", icon: "ProviderIcon-opencodego.svg" },
     "alibaba-coding-plan": { name: "Alibaba Coding Plan", color: "#FF6A00", dashboard: "https://modelstudio.console.alibabacloud.com/ap-southeast-1/?tab=coding-plan#/efm/coding_plan", status: "https://status.aliyun.com", icon: "ProviderIcon-alibaba.svg" },
@@ -121,7 +121,8 @@ var PROVIDERS = {
     "siliconflow":  { name: "SiliconFlow",        color: "#6E29F5", dashboard: "https://cloud.siliconflow.cn", status: "", icon: "ProviderIcon-siliconflow.svg", minCli: "0.84.0" },
     "tripo":        { name: "Tripo",              color: "#F8CF00", dashboard: "https://developers.tripo3d.ai/en/billing", status: "https://tripo3d.statuspage.io", icon: "ProviderIcon-tripo.svg", minCli: "0.84.0" },
     "googledeveloper": { name: "Google Developer Program", color: "#5B8DEF", dashboard: "https://me.developers.google.com/benefits", status: "", icon: "ProviderIcon-googledeveloper.svg", minCli: "0.85.0" },
-    "trustedrouter": { name: "TrustedRouter",      color: "#A9CDB9", dashboard: "https://trustedrouter.com/console", status: "", icon: "ProviderIcon-trustedrouter.svg", minCli: "0.85.0" }
+    "trustedrouter": { name: "TrustedRouter",      color: "#A9CDB9", dashboard: "https://trustedrouter.com/console", status: "", icon: "ProviderIcon-trustedrouter.svg", minCli: "0.85.0" },
+    "morse":        { name: "Morse",              color: "#44566B", dashboard: "https://console.trymorse.ai", status: "", icon: "ProviderIcon-morse.svg", minCli: "0.86.0" }
 }
 
 // Providers whose local logs the `codexbar cost` command can price.
@@ -134,8 +135,8 @@ var COST_PROVIDERS = ["claude", "codex"]
 var DETAIL_BACKED_WINDOWS = [
     "abacusai", "abliteration", "aixy", "bifrost", "chutes", "claudeplatform",
     "deepinfra", "deepseek", "googledeveloper", "kilo", "llmman", "litellm",
-    "longcat", "manus", "mimo", "mistral", "neuralwatt", "perplexity", "qoder",
-    "raycast", "trustedrouter", "v0", "warp", "workbuddy"
+    "longcat", "manus", "mimo", "mistral", "morse", "neuralwatt", "perplexity",
+    "qoder", "raycast", "trustedrouter", "v0", "warp", "workbuddy"
 ]
 
 function isDetailBacked(id) {
@@ -145,7 +146,7 @@ function isDetailBacked(id) {
 // Providers whose usage bars upstream draws in the text color rather than
 // the brand color (progressColorStyle: .label in their descriptors): white,
 // black or pale brands that would vanish on a light or a dark theme.
-var LABEL_COLORED_BARS = ["abliteration", "elevenlabs", "opendesign", "soniox", "trustedrouter", "vercel"]
+var LABEL_COLORED_BARS = ["abliteration", "elevenlabs", "morse", "opendesign", "soniox", "trustedrouter", "vercel"]
 
 // The fill of a provider's usage bars, like upstream's menu card: the brand
 // color, the text color for LABEL_COLORED_BARS, and staleColor while the bars
@@ -314,32 +315,135 @@ function costBalances(providerId, cost) {
     }
 }
 
-// The balance a provider's panel label shows (#73): the first balance its
-// card lists (costBalances), written as the card writes it, or "" when the
-// provider reports none. DeepSeek reports its balance only in its window's
-// description ("¥12.34 (Paid: ¥10.00 / Granted: ¥2.34)"), whose first part
-// upstream's menu bar shows (deepSeekBalanceText).
+// The detail rows that hold a provider's balance, in the order they are
+// tried, as CodexBar 0.87.0's providers name them for the menu bar
+// (menuBarBalanceDetailLabels; providers that report nothing but a balance
+// default to "Balance").
+var BALANCE_DETAIL_LABELS = {
+    "abliteration":  ["Balance"],
+    "atlascloud":    ["Available balance"],
+    "devpass":       ["Cycle remaining"],
+    "fal":           ["Credit balance"],
+    "flora":         ["Available"],
+    "jetbrains":     ["Remaining"],
+    "linkup":        ["Credit balance"],
+    "lithosai":      ["Balance"],
+    "morse":         ["Balance", "Remaining"],
+    "notion":        ["Remaining credits"],
+    "nous":          ["Total usable", "Top-up credits"],
+    "ollama":        ["Credit balance"],
+    "openrouter":    ["Remaining"],
+    "parallel":      ["Balance"],
+    "poe":           ["Balance"],
+    "sailresearch":  ["Credit balance"],
+    "siliconflow":   ["Balance"],
+    "sofya":         ["Available credits"],
+    "tinyapi":       ["Available credits"],
+    "traecn":        ["Remaining"],
+    "tripo":         ["Balance"],
+    "trustedrouter": ["Remaining"],
+    "vercel":        ["Available balance"],
+    "xapi":          ["Balance"],
+    "zai":           ["Account balance"]
+}
+
+// Providers that may report their balance only in the login method
+// ("Balance: $4.98"), which upstream's menu bar reads after the detail rows.
+var BALANCE_LOGIN_METHODS = ["poe", "typesafe"]
+
+// The value of the first detail row with one of labels, trying the labels in
+// order, or "".
+function detailValue(usage, labels) {
+    var sections = usage && Array.isArray(usage.details) ? usage.details : []
+    for (var i = 0; i < labels.length; i++) {
+        for (var s = 0; s < sections.length; s++) {
+            var rows = sections[s] && Array.isArray(sections[s].rows) ? sections[s].rows : []
+            for (var r = 0; r < rows.length; r++) {
+                var row = rows[r]
+                if (row && row.label === labels[i] && typeof row.value === "string" && row.value.trim() !== "")
+                    return row.value.trim()
+            }
+        }
+    }
+    return ""
+}
+
+// The rest of text after prefix, without suffix, or "" when text does not
+// start with prefix.
+function prefixedValue(text, prefix, suffix) {
+    var value = typeof text === "string" ? text.trim() : ""
+    if (value.indexOf(prefix) !== 0)
+        return ""
+    value = value.slice(prefix.length).trim()
+    if (suffix && value.length >= suffix.length && value.slice(value.length - suffix.length) === suffix)
+        value = value.slice(0, value.length - suffix.length).trim()
+    return value
+}
+
+function loginMethodOf(usage) {
+    return usage.loginMethod || (usage.identity ? usage.identity.loginMethod : "") || ""
+}
+
+function windowDescription(w) {
+    w = usableWindow(w)
+    return w && typeof w.resetDescription === "string" ? w.resetDescription.trim() : ""
+}
+
+// The balance a provider's panel label shows (#73), or "" when the provider
+// reports none: the first balance its card lists (costBalances), written as
+// the card writes it, else the balance CodexBar's menu bar finds elsewhere,
+// as the CLI writes it.
 function panelBalance(providerId, usage) {
     if (!usage)
         return ""
     var balances = costBalances(providerId, usage.providerCost)
     if (balances.length > 0)
         return amountText(balances[0].amount, balances[0].currencyCode)
-    if (providerId === "deepseek") {
-        var w = usableWindow(usage.primary)
-        var description = w && typeof w.resetDescription === "string" ? w.resetDescription.trim() : ""
+    switch (providerId) {
+    case "deepseek": {
+        // "¥12.34 (Paid: ¥10.00 / Granted: ¥2.34)"
+        var description = windowDescription(usage.primary)
         if (description.charAt(0) === "$" || description.charAt(0) === "¥")
             return description.split(" ")[0]
+        return ""
     }
+    case "deepinfra": {
+        // "$95.81 available · $3.94 spent this month", "$1.25 owed · …",
+        // after "Suspended · " while the account is suspended
+        var parts = windowDescription(usage.primary).split(" · ")
+        var part = parts.length > 1 ? parts[parts.length - 2].trim() : ""
+        if (part.charAt(0) !== "$")
+            return ""
+        return (part.indexOf(" owed") >= 0 ? "-" : "") + part.split(" ")[0]
+    }
+    case "moonshot":
+        // "Balance: $49.58 · $0.42 in deficit"
+        return prefixedValue(loginMethodOf(usage), "Balance:", "").split("·")[0].trim()
+    case "mistral":
+        return prefixedValue(loginMethodOf(usage), "API spend:", " this month")
+    case "opencodego": {
+        var cost = usage.providerCost
+        return cost && cost.period === "Zen balance" ? amountText(cost.used, cost.currencyCode) : ""
+    }
+    case "mimo":
+    case "hyper":
+        // "¥12.34 (Paid: ¥10.00 / Granted: ¥2.34)"
+        return detailValue(usage, ["Balance"]).split(" (Paid:")[0]
+    }
+    var fromDetails = detailValue(usage, BALANCE_DETAIL_LABELS[providerId] || [])
+    if (fromDetails !== "")
+        return fromDetails
+    if (BALANCE_LOGIN_METHODS.indexOf(providerId) >= 0)
+        return prefixedValue(loginMethodOf(usage), "Balance:", "")
     return ""
 }
 
 // Whether a provider's label shows its balance rather than the percentage of
-// its window unless an override says otherwise: DeepSeek's only window stands
-// for its balance, so its percentage means nothing (upstream's menu bar shows
-// the balance there too).
+// its window unless an override says otherwise: the only window of DeepSeek
+// and of DeepInfra stands for the balance, so its percentage says little
+// (upstream's menu bar shows the balance there too).
 function balanceReplacesPercent(providerId) {
-    return providerId === "deepseek"
+    return providerId === "deepseek" || providerId === "deepinfra"
 }
 
 // Whether a card without a usable primary window shows the generic

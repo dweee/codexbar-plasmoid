@@ -73,6 +73,37 @@ open_settings() {
     timeout 15s xdotool search --sync --all --onlyvisible --pid "$1" --limit 1 --name 'CodexBar Settings'
 }
 
+# installed NAME KEY=VALUE... installs the scenario package into
+# $XDG_DATA_HOME, where plasmoidviewer -a finds it by plugin id, and prints
+# that id; uninstall removes it again.
+installed() {
+    local pkg id
+    pkg="$(package "$@")"
+    id="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["KPlugin"]["Id"])' "$pkg/metadata.json")"
+    mkdir -p "$XDG_DATA_HOME/plasma/plasmoids"
+    rm -rf "${XDG_DATA_HOME:?}/plasma/plasmoids/$id"
+    cp -R "$pkg" "$XDG_DATA_HOME/plasma/plasmoids/$id"
+    echo "$id"
+}
+uninstall() {
+    rm -rf "${XDG_DATA_HOME:?}/plasma/plasmoids"
+}
+
+# expect_translated NAME ENGLISH CROP fails when NAME draws CROP like the
+# English render ENGLISH, as a popup whose catalog did not load does.
+expect_translated() {
+    local name="$1" english="$2" crop="$3" pixels
+    magick "$out/$name.png" -crop "$crop" +repage "$work/$name.crop.png"
+    magick "$out/$english.png" -crop "$crop" +repage "$work/$english.crop.png"
+    pixels="$(magick compare -metric AE -fuzz 10% "$work/$name.crop.png" "$work/$english.crop.png" null: 2>&1 || true)"
+    pixels="${pixels%% *}"
+    pixels="${pixels%%.*}"
+    if [[ ! "$pixels" =~ ^[0-9]+$ ]] || (( pixels < 200 )); then
+        echo "$name: $crop looks like $english (${pixels:-no} differing pixels), expected a translation" >&2
+        failed=1
+    fi
+}
+
 # render NAME PACKAGE WIDTHxHEIGHT [plasmoidviewer options...]; every run
 # starts from a fresh config.json where only Codex is enabled, or from the
 # mock's state in $config_state (space-separated) when that is set.
@@ -117,14 +148,16 @@ render panel-vertical "$(package vertical "$three" showPercentInPanel=true showR
     separateIcons=true)" 160x520 -c org.kde.panel -f vertical -l leftedge
 expect_extent panel-vertical width 40 120 160x460+0+0
 # Balances in the panel label (#73): Replicate reports no quota window, so it
-# shows its balance instead of "–", and Claude's override asks for its extra
-# usage balance instead of the percentage. Codex keeps its percentage.
-balances=(enabledProviders=codex,claude,replicate showPercentInPanel=true
+# shows its balance instead of "–", and so does Morse, whose key without a
+# spend limit has its balance only in a detail row. Claude's override asks
+# for its extra usage balance instead of the percentage. Codex keeps its
+# percentage.
+balances=(enabledProviders=codex,claude,replicate,morse showPercentInPanel=true
     'providerOverrides={"claude":{"panelValue":"balance"}}')
-config_state="codex claude replicate" render panel-balance "$(package balance-panel "${balances[@]}" \
+config_state="codex claude replicate morse" render panel-balance "$(package balance-panel "${balances[@]}" \
     panelDisplayMode=logos)" 640x140 "${panel[@]}"
 expect_extent panel-balance height 16 40 640x88+0+0
-config_state="codex claude replicate" render panel-balance-vertical "$(package balance-vertical \
+config_state="codex claude replicate morse" render panel-balance-vertical "$(package balance-vertical \
     "${balances[@]}" separateIcons=true)" 160x520 -c org.kde.panel -f vertical -l leftedge
 expect_extent panel-balance-vertical width 40 160 160x460+0+0
 # A provider whose refresh fails gets a warning emblem on its panel icon
@@ -142,6 +175,16 @@ render popup "$(package popup "$three")" 560x860 -f planar
 CODEXBAR_MOCK_CODEX_WEEKLY_ONLY=1 render popup-weekly-only \
     "$(package weekly-only enabledProviders=codex,claude)" 560x860 -f planar
 render popup-used "$(package popup-used "$three" usageBarsShowUsed=true)" 560x860 -f planar
+# The Russian catalog (#91) renders from an installed package, as in Plasma:
+# plasmoidviewer -a DIR registers contents/locale under the path instead of
+# the plugin id, and gettext ignores LANGUAGE in the C.UTF-8 locale.
+if ! grep -qiE '^en_US\.utf-?8$' < <(locale -a); then
+    echo "popup-ru needs the en_US.UTF-8 locale (localedef -i en_US -f UTF-8 en_US.UTF-8)" >&2
+    exit 1
+fi
+LANG=en_US.UTF-8 LANGUAGE=ru render popup-ru "$(installed popup-ru "$three")" 560x860 -f planar
+uninstall
+expect_translated popup-ru popup 340x160+16+358
 # A provider only config.json knows, such as a user plugin, still shows up.
 render popup-plugin "$(package plugin enabledProviders=codex,myplugin)" 560x860 -f planar
 expect_config codex myplugin
@@ -301,13 +344,14 @@ fi
 kill "$external_pid" 2>/dev/null || true
 wait "$external_pid" 2>/dev/null || true
 
-# With CLI 0.73.0 config.json holds the data sources: the widget's own
+# From CLI 0.73.0 on config.json holds the data sources: the widget's own
 # --source choices move there once, for providers without a stored source
 # (Codex) while a stored one wins (Claude's OAuth), and probes pass no
-# --source. The Providers page shows the stored sources, and OK, which writes
-# every key of the page, leaves config.json as it is.
+# --source. The Providers page shows the stored sources among the ones each
+# provider supports (listed since 0.83.0), and OK, which writes every key of
+# the page, leaves config.json as it is.
 rm -f "$CODEXBAR_MOCK_STATE" "$CODEXBAR_MOCK_STATE.sources" "$CODEXBAR_MOCK_STATE.calls"
-CODEXBAR_MOCK_VERSION=0.73.0 plasmoidviewer \
+CODEXBAR_MOCK_VERSION=0.87.0 plasmoidviewer \
     -a "$(package sources "$three" providerSources=claude=cli,codex=api)" -s 560x860 -f planar \
     >"$out/settings-sources.log" 2>&1 &
 sources_pid=$!
