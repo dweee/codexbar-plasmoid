@@ -277,6 +277,15 @@ popup_views() {
     changed
     shot provider-codex
 
+    # Return to Overview before clicking Settings so the menu item stays above
+    # y=1080 (xorg-server-xvfb 26.1.0 drops synthetic clicks below that).
+    click tab:overview
+    for _ in {1..60}; do
+        wait_state popup navigation
+        [[ "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["tab"])' "$state")" != overview ]] || break
+        sleep 0.5
+    done
+    python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["tab"] == "overview"' "$state"
     click 'menu:Settings…'
     settings_window=""
     for _ in {1..120}; do
