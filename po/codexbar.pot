@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: plasma_applet_com.github.psimaker.codexbar 0.8.1-dave.1\n"
+"Project-Id-Version: plasma_applet_com.github.psimaker.codexbar 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 22:18+0000\n"
+"POT-Creation-Date: 2026-12-22 08:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,6 +70,16 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
+#: contents/ui/ClaudeAccountCard.qml:45 contents/ui/main.qml:446
+msgctxt "rate window"
+msgid "Session"
+msgstr ""
+
+#: contents/ui/ClaudeAccountCard.qml:47 contents/ui/main.qml:448
+msgctxt "rate window"
+msgid "Weekly"
+msgstr ""
+
 #: contents/ui/ClaudeAccountCard.qml:62
 msgid "Claude"
 msgstr ""
@@ -102,21 +112,22 @@ msgstr ""
 msgid "Last known usage — not current"
 msgstr ""
 
-#: contents/ui/ClaudeAccountCard.qml:196 contents/ui/OverviewPage.qml:147
-#: contents/ui/ProviderCard.qml:244
+#: contents/ui/ClaudeAccountCard.qml:196 contents/ui/OverviewPage.qml:117
+#: contents/ui/OverviewPage.qml:145 contents/ui/ProviderCard.qml:255
 msgid "% used"
 msgstr ""
 
-#: contents/ui/ClaudeAccountCard.qml:197 contents/ui/OverviewPage.qml:148
-#: contents/ui/ProviderCard.qml:245
+#: contents/ui/ClaudeAccountCard.qml:197 contents/ui/OverviewPage.qml:118
+#: contents/ui/OverviewPage.qml:146 contents/ui/ProviderCard.qml:256
+#: contents/ui/configGeneral.qml:235
 msgid "% left"
 msgstr ""
 
-#: contents/ui/ClaudeAccountCard.qml:247
+#: contents/ui/ClaudeAccountCard.qml:249
 msgid "Spend"
 msgstr ""
 
-#: contents/ui/ClaudeAccountCard.qml:263
+#: contents/ui/ClaudeAccountCard.qml:265
 msgid "%1 of %2"
 msgstr ""
 
@@ -204,318 +215,438 @@ msgstr ""
 msgid "Retry"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:38 contents/ui/ProviderOverridesDialog.qml:147
-msgid "Nothing"
+#: contents/ui/FullView.qml:33 contents/ui/FullView.qml:252
+msgid "Overview"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:38 contents/ui/FullView.qml:392
-#: contents/ui/main.qml:1209 contents/ui/ProviderOverridesDialog.qml:140
+#: contents/ui/FullView.qml:315 contents/ui/configProviders.qml:190
+msgid "Could not save the provider selection to CodexBar's config.json: %1"
+msgstr ""
+
+#: contents/ui/FullView.qml:318
+msgid "Dismiss"
+msgstr ""
+
+#: contents/ui/FullView.qml:380 contents/ui/ProviderOverridesDialog.qml:143
+#: contents/ui/configGeneral.qml:40 contents/ui/main.qml:1306
 msgid "Refresh"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:39 contents/ui/ProviderOverridesDialog.qml:142
+#: contents/ui/FullView.qml:390 contents/ui/main.qml:1312
+msgid "Refreshing cost history…"
+msgstr ""
+
+#: contents/ui/FullView.qml:391 contents/ui/main.qml:1313
+msgid "Refresh cost history"
+msgstr ""
+
+#: contents/ui/FullView.qml:399
+msgid "Usage Dashboard"
+msgstr ""
+
+#: contents/ui/FullView.qml:407
+msgid "Status Page"
+msgstr ""
+
+#: contents/ui/FullView.qml:433
+msgid "Settings…"
+msgstr ""
+
+#: contents/ui/FullView.qml:439
+msgid "About CodexBar"
+msgstr ""
+
+#: contents/ui/OverviewPage.qml:20
+msgid "No overview data available."
+msgstr ""
+
+#: contents/ui/OverviewPage.qml:82
+msgid "refreshing…"
+msgstr ""
+
+#: contents/ui/OverviewPage.qml:84 contents/ui/main.qml:152
+msgid "no data"
+msgstr ""
+
+#: contents/ui/OverviewPage.qml:99
+msgid "Session"
+msgstr ""
+
+#: contents/ui/OverviewPage.qml:127 contents/ui/ProviderOverridesDialog.qml:115
+#: contents/ui/configGeneral.qml:112
+msgid "Weekly"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:154
+msgid "Quota"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:154 contents/ui/ProviderCard.qml:461
+msgid "Cost"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:206
+msgid "Refreshing…"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:316
+msgid "%1: %2"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:406
+msgid "Credits"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:414
+msgid "Credits: %1 left"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:423
+msgid "Limit Reset Credits: %1 available"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:437
+msgid "Next reset credit expires in %1"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:438
+msgid "Next reset credit expired"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:472
+msgid "Today: %1 · %2 tokens"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:482
+msgid "Last 30 days: %1 · %2 tokens"
+msgstr ""
+
+#: contents/ui/ProviderCard.qml:522
+msgid "Account: %1"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:43
+msgid "Provider settings"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:44
+msgid "Settings for %1"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:107 contents/ui/configGeneral.qml:77
+msgid "Provider logos"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:109 contents/ui/configGeneral.qml:78
+msgid "Provider logos + meters"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:110 contents/ui/configGeneral.qml:76
+msgid "Meters / critters"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:117
+#: contents/ui/configGeneral.qml:112
+msgid "Lowest remaining"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:118
+#: contents/ui/configGeneral.qml:112
+msgid "Session (5-hour)"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:122
+msgid "Balance"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:122
+#: contents/ui/ProviderOverridesDialog.qml:133
+msgid "Percentage"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:126
+#: contents/ui/configGeneral.qml:124
+msgid "Used"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:126
+#: contents/ui/configGeneral.qml:124
+msgid "Remaining"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:131
+msgid "Appearance"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:135
+msgid "Critters"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:137
+msgid "Clicks"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:145 contents/ui/configGeneral.qml:41
 msgid "Open usage dashboard"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:39 contents/ui/ProviderOverridesDialog.qml:144
+#: contents/ui/ProviderOverridesDialog.qml:147 contents/ui/configGeneral.qml:41
 msgid "Open status page"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:39 contents/ui/ProviderOverridesDialog.qml:146
+#: contents/ui/ProviderOverridesDialog.qml:149 contents/ui/configGeneral.qml:41
 msgid "Run command"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:52
+#: contents/ui/ProviderOverridesDialog.qml:150 contents/ui/configGeneral.qml:40
+msgid "Nothing"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:155 contents/ui/configGeneral.qml:75
+msgid "Panel display:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:157
+msgid "Show percentage:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:159
+msgid "Label shows:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:161
+#: contents/ui/configGeneral.qml:110
+msgid "Percentage window:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:163
+#: contents/ui/configGeneral.qml:122
+msgid "Percentage shows:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:165
+msgid "Time until reset:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:167
+msgid "Critters:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:169
+#: contents/ui/configGeneral.qml:152
+msgid "Middle click:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:171
+#: contents/ui/configGeneral.qml:163
+msgid "Double click:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:173
+#: contents/ui/configGeneral.qml:174
+msgid "Command:"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:179
+msgid "Plain meter bars"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:180
+msgid "Show"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:229
+#: contents/ui/ProviderOverridesDialog.qml:236
+#: contents/ui/ProviderOverridesDialog.qml:238
+#: contents/ui/ProviderOverridesDialog.qml:244
+#: contents/ui/ProviderOverridesDialog.qml:246
+msgid "Global: %1"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:231
+#: contents/ui/ProviderOverridesDialog.qml:240
+msgid "Global: shown"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:231
+#: contents/ui/ProviderOverridesDialog.qml:240
+msgid "Global: hidden"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:234
+msgid "Global: balance"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:234
+msgid "Global: percentage, else balance"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:242
+msgid "Global: plain bars"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:242
+msgid "Global: critters"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:246
+msgid "Global: none"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:362
+msgid "Only ticked rows override the General settings, and only for this provider."
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:397
+msgid "Override %1"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:429
+#: contents/ui/configGeneral.qml:175
+msgid "e.g. konsole -e codex"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:468
+msgid "Preview"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:529
+msgid "OK"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:535
+msgid "Reset to global"
+msgstr ""
+
+#: contents/ui/ProviderOverridesDialog.qml:542
+#: contents/ui/configProviders.qml:435
+msgid "Cancel"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:54
 msgid "Refresh interval:"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:56 contents/ui/configGeneral.qml:64
+#: contents/ui/configGeneral.qml:58 contents/ui/configGeneral.qml:66
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/configGeneral.qml:73 contents/ui/ProviderOverridesDialog.qml:152
-msgid "Panel display:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:74 contents/ui/ProviderOverridesDialog.qml:107
-msgid "Meters / critters"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:75 contents/ui/ProviderOverridesDialog.qml:104
-msgid "Provider logos"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:76 contents/ui/ProviderOverridesDialog.qml:106
-msgid "Provider logos + meters"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:89
+#: contents/ui/configGeneral.qml:91
 msgid "One meter per provider (default: one merged meter)"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:95
+#: contents/ui/configGeneral.qml:97
 msgid "Show percentage next to the icon"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:100
+#: contents/ui/configGeneral.qml:102
 msgid "Show time until reset"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:108
-#: contents/ui/ProviderOverridesDialog.qml:158
-msgid "Percentage window:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:110
-#: contents/ui/ProviderOverridesDialog.qml:115
-msgid "Session (5-hour)"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:110
-#: contents/ui/ProviderOverridesDialog.qml:112
-msgid "Weekly"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:110
-#: contents/ui/ProviderOverridesDialog.qml:114
-msgid "Lowest remaining"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:120
-#: contents/ui/ProviderOverridesDialog.qml:160
-msgid "Percentage shows:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:122
-#: contents/ui/ProviderOverridesDialog.qml:123
-msgid "Remaining"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:122
-#: contents/ui/ProviderOverridesDialog.qml:123
-msgid "Used"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:132
+#: contents/ui/configGeneral.qml:134
 msgid "Hide critters (plain meter bars)"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:137
+#: contents/ui/configGeneral.qml:139
 msgid "Usage bars fill:"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:138
+#: contents/ui/configGeneral.qml:140
 msgid "As remaining"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:138
+#: contents/ui/configGeneral.qml:140
 msgid "As used"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:150
-#: contents/ui/ProviderOverridesDialog.qml:166
-msgid "Middle click:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:161
-#: contents/ui/ProviderOverridesDialog.qml:168
-msgid "Double click:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:172
-#: contents/ui/ProviderOverridesDialog.qml:170
-msgid "Command:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:173
-#: contents/ui/ProviderOverridesDialog.qml:398
-msgid "e.g. konsole -e codex"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:181
+#: contents/ui/configGeneral.qml:183
 msgid "Used by \"Run command\". A provider's own icon follows its settings on the Providers page; on the merged meter, the dashboard and status page open for the provider it currently shows."
 msgstr ""
 
-#: contents/ui/configGeneral.qml:191
+#: contents/ui/configGeneral.qml:193
 msgid "Menu:"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:192
+#: contents/ui/configGeneral.qml:194
 msgid "Show cost section (local token logs)"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:198
+#: contents/ui/configGeneral.qml:200
 msgid "Cost scans can use significant disk and memory resources. Automatic scans run at most once per hour; use the separate menu action for an immediate scan."
 msgstr ""
 
-#: contents/ui/configGeneral.qml:206
+#: contents/ui/configGeneral.qml:208
 msgid "Show provider status"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:212
-msgid "Show pace"
+#: contents/ui/configGeneral.qml:215
+msgid "Notifications:"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:217
-msgid "Work days:"
+#: contents/ui/configGeneral.qml:216
+msgid "When a quota runs low or resets"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:218
-msgid "Automatic"
+#: contents/ui/configGeneral.qml:224
+msgid "Low below"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:218
-msgid "5 days"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:218
-msgid "6 days"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:223
-msgid "Work days apply to local pace calculations and session-quota estimates. Pace supplied by the CLI keeps the CLI's own work-day settings."
-msgstr ""
-
-#: contents/ui/configGeneral.qml:233
-msgid "codexbar CLI path:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:234
-msgid "auto (codexbar in PATH)"
+#: contents/ui/configGeneral.qml:231
+msgid "Low quota threshold in percent left"
 msgstr ""
 
 #: contents/ui/configGeneral.qml:241
-msgid "CLI environment file:"
+msgid "When a provider's status changes"
 msgstr ""
 
-#: contents/ui/configGeneral.qml:242
-msgid "optional, e.g. ~/.config/codexbar/widget.env"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:250
-msgid "KEY=VALUE lines exported only to the codexbar process, for provider API keys such as OPENCODE_API_KEY. Quote values that contain spaces. Keep the file readable by you alone (chmod 600). Plasma does not pass your shell environment to widgets."
-msgstr ""
-
-#: contents/ui/configGeneral.qml:260
-msgid "Claude accounts:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:261
-msgid "Show all accounts from a schema-v1 adapter"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:266
-msgid "Adapter executable path:"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:268
-msgid "auto (cswap in PATH)"
-msgstr ""
-
-#: contents/ui/configGeneral.qml:277
-msgid "The widget only runs --list --json and an explicitly selected --switch-to <slot> --json operation."
-msgstr ""
-
-#: contents/ui/configNotifications.qml:30
-msgid "Credential expiry"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:31
-msgid "Quota depleted & restored"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:32
-msgid "Threshold warnings"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:33
-msgid "Pace warnings"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:34
-msgid "Limit reset notifications"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:35
-msgid "Reset credit expiry summaries"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:36
-msgid "Codex reset credit expiry"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:37
-msgid "Upcoming reset warnings"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:38
-msgid "Session warnings"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:39
-msgid "Weekly warnings"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:42
-msgid "Session thresholds (% remaining):"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:48
-msgid "Weekly thresholds (% remaining):"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:52
-msgid "Play sound"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:53
-msgid "Show on-screen alert"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:54
-msgid "When the provider service status changes"
-msgstr ""
-
-#: contents/ui/configNotifications.qml:55
+#: contents/ui/configGeneral.qml:247
 msgid "When a provider fails two refreshes in a row"
 msgstr ""
 
-#: contents/ui/configNotifications.qml:56
-msgid "Respect reduced motion"
+#: contents/ui/configGeneral.qml:253
+msgid "Only changes seen while the widget runs are announced, never what it finds on start. Status changes need \"Show provider status\"."
 msgstr ""
 
-#: contents/ui/configNotifications.qml:58
-msgid "Confetti on reset:"
+#: contents/ui/configGeneral.qml:263
+msgid "codexbar CLI path:"
 msgstr ""
 
-#: contents/ui/configNotifications.qml:59
-msgid "Off"
+#: contents/ui/configGeneral.qml:264
+msgid "auto (codexbar in PATH)"
 msgstr ""
 
-#: contents/ui/configNotifications.qml:59
-msgid "Session resets"
+#: contents/ui/configGeneral.qml:271
+msgid "CLI environment file:"
 msgstr ""
 
-#: contents/ui/configNotifications.qml:59
-msgid "Weekly resets"
+#: contents/ui/configGeneral.qml:272
+msgid "optional, e.g. ~/.config/codexbar/widget.env"
 msgstr ""
 
-#: contents/ui/configNotifications.qml:59
-msgid "Both"
+#: contents/ui/configGeneral.qml:280
+msgid "KEY=VALUE lines exported only to the codexbar process, for provider API keys such as OPENCODE_API_KEY. Quote values that contain spaces. Keep the file readable by you alone (chmod 600). Plasma does not pass your shell environment to widgets."
 msgstr ""
 
-#: contents/ui/configNotifications.qml:65
-msgid "Test confetti"
+#: contents/ui/configGeneral.qml:290
+msgid "Claude accounts:"
 msgstr ""
 
-#: contents/ui/configNotifications.qml:70
-msgid "Send test notification"
+#: contents/ui/configGeneral.qml:291
+msgid "Show all accounts from a schema-v1 adapter"
 msgstr ""
 
-#: contents/ui/configNotifications.qml:74
-msgid "Apply settings to send the test requests. Thresholds are percentages remaining, separated by commas. Estimates appear after at least three observed session burns."
+#: contents/ui/configGeneral.qml:296
+msgid "Adapter executable path:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:298
+msgid "auto (cswap in PATH)"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:307
+msgid "The widget only runs --list --json and an explicitly selected --switch-to <slot> --json operation."
 msgstr ""
 
 #: contents/ui/configProviders.qml:45
@@ -548,10 +679,6 @@ msgstr ""
 
 #: contents/ui/configProviders.qml:177
 msgid "%1 (not enabled)"
-msgstr ""
-
-#: contents/ui/configProviders.qml:190 contents/ui/FullView.qml:327
-msgid "Could not save the provider selection to CodexBar's config.json: %1"
 msgstr ""
 
 #: contents/ui/configProviders.qml:197
@@ -604,338 +731,284 @@ msgstr ""
 msgid "Can't find what you're looking for? Only enabled providers are shown. <a href=\"#\">Show all providers</a>"
 msgstr ""
 
-#: contents/ui/configProviders.qml:389
+#: contents/ui/configProviders.qml:391
 msgid "Reset all provider overrides?"
 msgstr ""
 
-#: contents/ui/configProviders.qml:390
+#: contents/ui/configProviders.qml:392
 msgid "Reset %1 to global defaults?"
 msgstr ""
 
-#: contents/ui/configProviders.qml:398
+#: contents/ui/configProviders.qml:400
 msgid "This provider will go back to using the General settings:"
 msgid_plural "These providers will go back to using the General settings:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/configProviders.qml:401
+#: contents/ui/configProviders.qml:403
 msgid "%1's custom panel settings will be removed and it will follow the General settings again."
 msgstr ""
 
-#: contents/ui/configProviders.qml:417
+#: contents/ui/configProviders.qml:419
 msgid "Nothing changes until you click Apply or OK."
 msgstr ""
 
-#: contents/ui/configProviders.qml:426
+#: contents/ui/configProviders.qml:428
 msgid "Reset All"
 msgstr ""
 
-#: contents/ui/configProviders.qml:426
+#: contents/ui/configProviders.qml:428
 msgid "Reset"
 msgstr ""
 
-#: contents/ui/configProviders.qml:433
-#: contents/ui/ProviderOverridesDialog.qml:511
-msgid "Cancel"
+#: contents/ui/main.qml:134
+msgid "CodexBar"
 msgstr ""
 
-#: contents/ui/FullView.qml:34 contents/ui/FullView.qml:262
-msgid "Overview"
+#: contents/ui/main.qml:148
+#, javascript-format
+msgid "Session %1% left"
 msgstr ""
 
-#: contents/ui/FullView.qml:330
-msgid "Dismiss"
+#: contents/ui/main.qml:150
+#, javascript-format
+msgid "Weekly %1% left"
 msgstr ""
 
-#: contents/ui/FullView.qml:402 contents/ui/main.qml:1215
-msgid "Refreshing cost history…"
+#: contents/ui/main.qml:152
+msgid " · "
 msgstr ""
 
-#: contents/ui/FullView.qml:403 contents/ui/main.qml:1216
-msgid "Refresh cost history"
+#: contents/ui/main.qml:151
+msgid "%1 — %2"
 msgstr ""
 
-#: contents/ui/FullView.qml:411
-msgid "Usage Dashboard"
+#: contents/ui/main.qml:154
+msgid "%1 — refreshing…"
 msgstr ""
 
-#: contents/ui/FullView.qml:419
-msgid "Status Page"
+#: contents/ui/main.qml:156
+msgid "%1 — no data"
 msgstr ""
 
-#: contents/ui/FullView.qml:445
-msgid "Settings…"
+#: contents/ui/main.qml:356 contents/ui/main.qml:382
+msgctxt "short duration unit"
+msgid "d"
 msgstr ""
 
-#: contents/ui/FullView.qml:451
-msgid "About CodexBar"
+#: contents/ui/main.qml:357 contents/ui/main.qml:381
+msgctxt "short duration unit"
+msgid "h"
 msgstr ""
 
-#: contents/ui/main.qml:508
+#: contents/ui/main.qml:358 contents/ui/main.qml:379
+msgctxt "short duration unit"
+msgid "m"
+msgstr ""
+
+#: contents/ui/main.qml:361 contents/ui/main.qml:363 contents/ui/main.qml:368
+#, javascript-format
+msgid "%1%2 %3%4"
+msgstr ""
+
+#: contents/ui/main.qml:364 contents/ui/main.qml:369 contents/ui/main.qml:370
+#, javascript-format
+msgid "%1%2"
+msgstr ""
+
+#: contents/ui/main.qml:377
+msgid "Updated just now"
+msgstr ""
+
+#: contents/ui/main.qml:379 contents/ui/main.qml:381 contents/ui/main.qml:382
+msgid "Updated %1 ago"
+msgstr ""
+
+#: contents/ui/main.qml:393
+msgid "Resets now"
+msgstr ""
+
+#: contents/ui/main.qml:395
+msgid "Resets in %1"
+msgstr ""
+
+#: contents/ui/main.qml:396
+msgid "Resets %1"
+msgstr ""
+
+#: contents/ui/main.qml:407
+msgid "On pace"
+msgstr ""
+
+#: contents/ui/main.qml:409
+msgid "Ahead of pace"
+msgstr ""
+
+#: contents/ui/main.qml:411
+#, javascript-format
+msgid "%1% in deficit"
+msgstr ""
+
+#: contents/ui/main.qml:412
+#, javascript-format
+msgid "%1% in reserve"
+msgstr ""
+
+#: contents/ui/main.qml:419
+msgid "Runs out now"
+msgstr ""
+
+#: contents/ui/main.qml:421
+msgid "Lasts until reset"
+msgstr ""
+
+#: contents/ui/main.qml:423
+msgid "Projected empty in %1"
+msgstr ""
+
+#: contents/ui/main.qml:424
+msgid "Runs out in %1"
+msgstr ""
+
+#: contents/ui/main.qml:431 contents/ui/main.qml:437
+msgid "Pace: %1"
+msgstr ""
+
+#: contents/ui/main.qml:435
+msgid "%1× headroom"
+msgstr ""
+
+#: contents/ui/main.qml:436
+msgid "Pace: %1 · %2"
+msgstr ""
+
+#: contents/ui/main.qml:450
+msgctxt "rate window"
+msgid "Monthly"
+msgstr ""
+
+#: contents/ui/main.qml:452
+msgid "Extra"
+msgstr ""
+
+#: contents/ui/main.qml:454
+msgid "Gemini Models"
+msgstr ""
+
+#: contents/ui/main.qml:456
+msgid "Claude and GPT"
+msgstr ""
+
+#: contents/ui/main.qml:465
+msgid "No usage windows reported."
+msgstr ""
+
+#: contents/ui/main.qml:467
+msgid "Token expired. Refresh it with the account adapter."
+msgstr ""
+
+#: contents/ui/main.qml:469
+msgid "Token expired. Switch to this account to refresh it."
+msgstr ""
+
+#: contents/ui/main.qml:471
+msgid "The stored credential belongs to another account. Repair it with the account adapter."
+msgstr ""
+
+#: contents/ui/main.qml:473
+msgid "The stored credential belongs to another account. Switch to this account to repair it."
+msgstr ""
+
+#: contents/ui/main.qml:475
+msgid "The stored login is no longer valid. Re-login with the adapter to restore this account."
+msgstr ""
+
+#: contents/ui/main.qml:477
+msgid "API-key account; subscription usage is unavailable."
+msgstr ""
+
+#: contents/ui/main.qml:479
+msgid "The adapter could not read this account's Keychain entry."
+msgstr ""
+
+#: contents/ui/main.qml:481
+msgid "No stored credentials for this account slot."
+msgstr ""
+
+#: contents/ui/main.qml:483
+msgid "Usage fetch failed."
+msgstr ""
+
+#: contents/ui/main.qml:485
+msgid "Unrecognized Claude account adapter status: %1"
+msgstr ""
+
+#: contents/ui/main.qml:652
 msgid "the CodexBar CLI timed out"
 msgstr ""
 
-#: contents/ui/main.qml:510
+#: contents/ui/main.qml:654
 msgid "the CodexBar CLI was not found"
 msgstr ""
 
-#: contents/ui/main.qml:512
+#: contents/ui/main.qml:656
 msgid "the CodexBar CLI crashed"
 msgstr ""
 
-#: contents/ui/main.qml:513
+#: contents/ui/main.qml:657
 msgid "the CodexBar CLI failed (exit %1)"
 msgstr ""
 
-#: contents/ui/main.qml:641
+#: contents/ui/main.qml:785
 msgid "Timed out querying the CodexBar CLI"
 msgstr ""
 
-#: contents/ui/main.qml:646 contents/ui/main.qml:665
+#: contents/ui/main.qml:790 contents/ui/main.qml:809
 msgid "%1 needs CodexBar CLI %2 or newer (installed: %3)"
 msgstr ""
 
-#: contents/ui/main.qml:649
+#: contents/ui/main.qml:793
 msgid "CodexBar CLI crashed while fetching %1 — automatic refreshes skip it until you refresh manually"
 msgstr ""
 
-#: contents/ui/main.qml:651
+#: contents/ui/main.qml:795
 msgid "CodexBar CLI not found — set the path in the settings"
 msgstr ""
 
-#: contents/ui/main.qml:653
+#: contents/ui/main.qml:797
 msgid "Unexpected CodexBar CLI output (JSON parse failed)"
 msgstr ""
 
-#: contents/ui/main.qml:655
+#: contents/ui/main.qml:799
 msgid "No usage data available"
 msgstr ""
 
-#: contents/ui/main.qml:656
+#: contents/ui/main.qml:800
 msgid "No usage data — check CodexBar login/configuration (exit %1)"
 msgstr ""
 
-#: contents/ui/main.qml:667
+#: contents/ui/main.qml:811
 msgid "%1 is not supported by the installed CodexBar CLI"
 msgstr ""
 
-#: contents/ui/main.qml:968
+#: contents/ui/main.qml:1098
 msgid "Refresh failed: %1"
 msgstr ""
 
-#: contents/ui/main.qml:970
+#: contents/ui/main.qml:1100
 msgid "%1: %2% left"
 msgstr ""
 
-#: contents/ui/main.qml:972
+#: contents/ui/main.qml:1102
 msgid "%1 was reset: %2% left"
 msgstr ""
 
-#: contents/ui/main.qml:974
+#: contents/ui/main.qml:1104
 msgid "The service has recovered."
 msgstr ""
 
-#: contents/ui/main.qml:975
+#: contents/ui/main.qml:1105
 msgid "Service status: %1"
-msgstr ""
-
-#: contents/ui/main.qml:1025
-msgid "CodexBar test notification"
-msgstr ""
-
-#: contents/ui/main.qml:1025
-msgid "Notifications are working."
-msgstr ""
-
-#: contents/ui/OverviewPage.qml:21
-msgid "No overview data available."
-msgstr ""
-
-#: contents/ui/OverviewPage.qml:86
-msgid "refreshing…"
-msgstr ""
-
-#: contents/ui/OverviewPage.qml:88
-msgid "no data"
-msgstr ""
-
-#: contents/ui/OverviewPage.qml:90
-msgid "no quota data"
-msgstr ""
-
-#: contents/ui/OverviewPage.qml:101
-msgid "Monthly exhausted · 5-hour and weekly blocked"
-msgstr ""
-
-#: contents/ui/OverviewPage.qml:144
-msgid "Blocked"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:123
-msgid "Quota"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:123 contents/ui/ProviderCard.qml:459
-msgid "Cost"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:175
-msgid "Refreshing…"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:200
-msgid "Monthly quota exhausted — 5-hour and weekly usage blocked"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:242
-msgid "Blocked by monthly quota"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:314
-msgid "%1: %2"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:404
-msgid "Credits"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:412
-msgid "Credits: %1 left"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:421
-msgid "Limit Reset Credits: %1 available"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:435
-msgid "Next reset credit expires in %1"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:436
-msgid "Next reset credit expired"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:470
-msgid "Today: %1 · %2 tokens"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:480
-msgid "Last 30 days: %1 · %2 tokens"
-msgstr ""
-
-#: contents/ui/ProviderCard.qml:520
-msgid "Account: %1"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:40
-msgid "Provider settings"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:41
-msgid "Settings for %1"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:119
-msgid "Balance"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:119
-#: contents/ui/ProviderOverridesDialog.qml:130
-msgid "Percentage"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:128
-msgid "Appearance"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:132
-msgid "Critters"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:134
-msgid "Clicks"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:154
-msgid "Show percentage:"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:156
-msgid "Label shows:"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:162
-msgid "Time until reset:"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:164
-msgid "Critters:"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:176
-msgid "Plain meter bars"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:177
-msgid "Show"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:205
-#: contents/ui/ProviderOverridesDialog.qml:212
-#: contents/ui/ProviderOverridesDialog.qml:214
-#: contents/ui/ProviderOverridesDialog.qml:220
-#: contents/ui/ProviderOverridesDialog.qml:222
-msgid "Global: %1"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:207
-#: contents/ui/ProviderOverridesDialog.qml:216
-msgid "Global: shown"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:207
-#: contents/ui/ProviderOverridesDialog.qml:216
-msgid "Global: hidden"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:210
-msgid "Global: balance"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:210
-msgid "Global: percentage, else balance"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:218
-msgid "Global: plain bars"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:218
-msgid "Global: critters"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:222
-msgid "Global: none"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:334
-msgid "Only ticked rows override the General settings, and only for this provider."
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:369
-msgid "Override %1"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:437
-msgid "Preview"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:498
-msgid "OK"
-msgstr ""
-
-#: contents/ui/ProviderOverridesDialog.qml:504
-msgid "Reset to global"
 msgstr ""
 
 #: contents/config/config.qml:6
@@ -943,9 +1016,5 @@ msgid "General"
 msgstr ""
 
 #: contents/config/config.qml:11
-msgid "Notifications"
-msgstr ""
-
-#: contents/config/config.qml:16
 msgid "Providers"
 msgstr ""

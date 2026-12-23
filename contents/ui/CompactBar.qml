@@ -100,9 +100,9 @@ MouseArea {
     // lower than the value it shows.
     function warnsFor(pid) {
         if (pid !== "__merged__")
-            return plasmoidRoot.staleReason(pid) !== ""
+            return plasmoidRoot.staleReasonState(pid) !== null
         for (var i = 0; i < mergedProviders.length; i++) {
-            if (plasmoidRoot.staleReason(mergedProviders[i]) !== "")
+            if (plasmoidRoot.staleReasonState(mergedProviders[i]) !== null)
                 return true
         }
         return false
@@ -154,17 +154,21 @@ MouseArea {
     // The balance an icon's label shows instead of a percentage (#73): always
     // for a provider without a quota window, which would show "–", and for
     // one with both when its override asks for the balance (by default only
-    // DeepSeek, whose window stands for its balance). The merged meter stays
-    // a percentage.
+    // DeepSeek, whose window stands for its balance). A pinned named window
+    // that is missing keeps showing "–" instead of falling back to a balance.
+    // The merged meter stays a percentage.
     function balanceFor(pid, pick) {
         if (pid === "__merged__")
             return ""
         var balance = plasmoidRoot.panelBalance(pid)
-        if (balance === "" || pick === null)
-            return balance
+        if (balance === "")
+            return ""
         var automatic = Catalog.balanceReplacesPercent(pid) ? "balance" : "percent"
-        return ProviderOverrides.effectivePanelValue(compactRoot.overrides, pid, automatic) === "balance"
-            ? balance : ""
+        if (ProviderOverrides.effectivePanelValue(compactRoot.overrides, pid, automatic) === "balance")
+            return balance
+        if (pick === null && !Catalog.isNamedWindowSource(compactRoot.percentSourceFor(pid)))
+            return balance
+        return ""
     }
 
     function showCountdownFor(pid) {
@@ -370,9 +374,12 @@ MouseArea {
                     readonly property string balance: compactRoot.balanceFor(providerItem.providerId, pick)
                     // Time until the same window resets, like upstream's
                     // "Percent + reset" menu bar layout.
+                    readonly property var countdownState: Catalog.panelCountdownState(
+                        pick, plasmoidRoot.nowMs)
                     readonly property string countdown: balance === ""
                         && compactRoot.showCountdownFor(providerItem.providerId)
-                        ? Catalog.panelCountdown(pick, plasmoidRoot.nowMs) : ""
+                        && countdownState.kind === "duration"
+                        ? plasmoidRoot.durationText(countdownState.seconds) : ""
                     // Logo modes label real providers only; do not present
                     // their empty fallback as a merged percentage value.
                     visible: compactRoot.showPercentFor(providerItem.providerId)

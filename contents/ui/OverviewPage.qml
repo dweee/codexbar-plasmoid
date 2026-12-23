@@ -122,7 +122,7 @@ ColumnLayout {
                             spacing: Kirigami.Units.smallSpacing * 2
 
                             PlasmaComponents3.Label {
-                                text: quotaRow.modelData.title
+                                text: overview.plasmoidRoot.windowLabelText(quotaRow.modelData.title)
                                 Layout.preferredWidth: Kirigami.Units.gridUnit * (overviewRow.providerId === "antigravity" ? 7 : 5)
                                 opacity: 0.6
                                 font: Kirigami.Theme.smallFont
