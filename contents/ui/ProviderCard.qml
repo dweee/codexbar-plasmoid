@@ -36,7 +36,7 @@ ColumnLayout {
         plasmoidRoot.rev
         return Catalog.cardWindows(usage, providerId, entry ? entry.rateWindowLabels : null).map(function (row) {
             return {
-                title: row.title,
+                title: plasmoidRoot.windowLabelText(row.title),
                 win: row.window,
                 minutes: row.minutes,
                 pace: row.slot === "extra" ? null : Pace.resolve(Catalog.slotPace(entry, row.slot),
@@ -178,7 +178,7 @@ ColumnLayout {
             if (card.d && card.d.error && card.d.error.length > 0)
                 return card.d.error
             if (card.usage && card.usage.updatedAt)
-                return Catalog.updatedText(card.usage.updatedAt, plasmoidRoot.nowMs)
+                return plasmoidRoot.updatedText(card.usage.updatedAt)
             return ""
         }
         color: card.d && card.d.error && card.d.error.length > 0 && !(card.d && card.d.loading)
@@ -250,8 +250,8 @@ ColumnLayout {
                 Item { Layout.fillWidth: true }
 
                 PlasmaComponents3.Label {
-                    text: Catalog.resetText(section.modelData.win, plasmoidRoot.nowMs,
-                                            Catalog.isDetailBacked(card.providerId))
+                    text: plasmoidRoot.resetText(section.modelData.win,
+                                                 Catalog.isDetailBacked(card.providerId))
                     opacity: 0.6
                     font: Kirigami.Theme.smallFont
                 }
@@ -271,7 +271,8 @@ ColumnLayout {
                 visible: text !== ""
                 text: !section.blocked && Plasmoid.configuration.showPace
                     ? (Pace.text(section.modelData.pace, section.modelData.minutes > 0 && section.modelData.minutes <= 360, providerId)
-                       || Catalog.paceLine(section.modelData.pace, section.modelData.win, section.modelData.minutes, plasmoidRoot.nowMs, providerId))
+                       || plasmoidRoot.paceText(Catalog.paceState(section.modelData.pace, section.modelData.win,
+                                                              section.modelData.minutes, plasmoidRoot.nowMs, providerId)))
                     : ""
                 opacity: 0.55
                 font: Kirigami.Theme.smallFont
@@ -432,7 +433,7 @@ ColumnLayout {
                     return ""
                 var s = Math.floor((t - plasmoidRoot.nowMs) / 1000)
                 return s > 0
-                    ? i18n("Next reset credit expires in %1", Catalog.duration(s))
+                    ? i18n("Next reset credit expires in %1", plasmoidRoot.durationText(s))
                     : i18n("Next reset credit expired")
             }
             opacity: 0.55

@@ -42,7 +42,7 @@ Then right-click your panel → **Add Widgets…** → search **CodexBar**. That
 > [!TIP]
 > Already have the widget? It installs and updates the CLI by itself: the popup shows an **Install CodexBar CLI** button when the CLI is missing or too old, and **About CodexBar** offers **Update CodexBar CLI to the latest release**.
 
-Options: `--widget-only`, `--cli-only`, `--version v0.8.1`. The scripts are plain POSIX `sh`, so read them first if you like: [`scripts/install.sh`](scripts/install.sh) and [`contents/scripts/install-cli.sh`](contents/scripts/install-cli.sh). Manual and package-manager routes are [below](#other-ways-to-install).
+Options: `--widget-only`, `--cli-only`, `--version v0.9.0`. The scripts are plain POSIX `sh`, so read them first if you like: [`scripts/install.sh`](scripts/install.sh) and [`contents/scripts/install-cli.sh`](contents/scripts/install-cli.sh). Manual and package-manager routes are [below](#other-ways-to-install).
 
 ## ✨ Features
 
@@ -52,6 +52,7 @@ Options: `--widget-only`, `--cli-only`, `--version v0.8.1`. The scripts are plai
 - **Notifications, opt-in.** A Plasma notification when a quota drops below a threshold (10 % left by default) or is reset, and optionally when a provider's status changes or a provider fails two refreshes in a row (announced once until it refreshes again, with the CLI's error). Like upstream's Linux app, only changes seen while the widget runs count, never what it finds on start.
 - **116 providers.** Everything the CodexBar CLI supports, enable only what you use.
 - **Optional Claude multi-account view.** Stacked 5-hour and 7-day cards per account with explicit switching through a schema-v1 [`claude-swap`](https://github.com/realiti4/claude-swap) adapter.
+- **English and Russian.** The widget follows Plasma's language. Text that CodexBar itself sends, such as error messages, stays in English.
 
 <div align="center">
 <a href="docs/screenshots/README.md"><img src="docs/screenshots/panel-modes.png" width="512" alt="CodexBar at normal panel size: merged meter, per-provider meters with Codex and Claude critters, and logos with percentages and reset countdowns"></a>
@@ -174,7 +175,7 @@ Each provider is still probed in its own `codexbar usage --provider …` process
 <summary><b>Per-provider panel overrides</b></summary>
 <br>
 
-**Overrides.** The settings button next to a provider on the **Providers** settings page opens its panel overrides: panel display mode, percentage visibility / window / style, whether the label shows the provider's balance instead of a percentage (for providers that report both, such as Claude's extra usage balance or JetBrains AI's top-up credits), the time until reset, critters, and the middle / double click actions with their command. Tick a row to override the General setting for that provider only; unticked rows keep following the General page, so later changes there still reach every provider that has not overridden them. Percentage window and style can only be ticked while the percentage is shown for that provider. Only ticked rows are stored, as JSON in the `providerOverrides` key. Like every other setting, nothing is saved until you click **Apply** or **OK** on the settings page.
+**Overrides.** The settings button next to a provider on the **Providers** settings page opens its panel overrides: panel display mode, percentage visibility / window / style, whether the label shows the provider's balance instead of a percentage (for providers that report both, such as Claude's extra usage balance or JetBrains AI's top-up credits), the time until reset, critters, and the middle / double click actions with their command. Tick a row to override the General setting for that provider only; unticked rows keep following the General page, so later changes there still reach every provider that has not overridden them. Percentage window and style can only be ticked while the percentage is shown for that provider. Below the automatic choices, **Percentage window** lists the provider's named quota windows, such as Antigravity's "Gemini weekly". Pick one to show only that window; the panel shows "–" while the provider does not report it. Only ticked rows are stored, as JSON in the `providerOverrides` key. Like every other setting, nothing is saved until you click **Apply** or **OK** on the settings page.
 
 **Resetting.** A provider with overrides has a highlighted settings button. **Reset to global** in its dialog unticks every row; click **OK** to keep that, or **Cancel** to leave the provider as it was. Next to the settings button, an enabled reset button resets that provider to the General settings after asking first. It also works for disabled providers, whose settings button is greyed out. When any provider has overrides, an info bar above the list says how many and offers **Reset All…**, which lists every affected provider before clearing them. Both resets only stage the change until you click **Apply** or **OK**.
 
